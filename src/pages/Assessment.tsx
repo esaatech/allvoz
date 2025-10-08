@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Sparkles } from "lucide-react";
-import { Link } from "react-router-dom";
+import Navigation from "@/components/Navigation";
 import AssessmentForm from "@/components/assessment/AssessmentForm";
 import AssessmentQuestion from "@/components/assessment/AssessmentQuestion";
 import AssessmentResult from "@/components/assessment/AssessmentResult";
@@ -38,44 +38,48 @@ export default function Assessment() {
   };
 
   if (submitted) {
-    return <AssessmentResult recommendedLevel={recommendedLevel} />;
+    return (
+      <div className="min-h-screen bg-gradient-primary">
+        <Navigation />
+        <AssessmentResult recommendedLevel={recommendedLevel} />
+      </div>
+    );
   }
 
   return (
-    <div className="max-w-lg mx-auto p-8 bg-white/90 rounded-2xl shadow-2xl border border-blue-100 mt-12">
-      <div className="flex flex-col items-center mb-6">
-        <div className="bg-gradient-to-r from-green-400 via-yellow-300 to-yellow-500 rounded-full p-3 mb-2 shadow-lg">
-          <Sparkles className="w-8 h-8 text-white drop-shadow" />
+    <div className="min-h-screen bg-gradient-primary">
+      <Navigation />
+      <div className="max-w-lg mx-auto p-8 bg-white/90 rounded-2xl shadow-2xl border border-blue-100 mt-12">
+        <div className="flex flex-col items-center mb-6">
+          <div className="bg-gradient-to-r from-green-400 via-yellow-300 to-yellow-500 rounded-full p-3 mb-2 shadow-lg">
+            <Sparkles className="w-8 h-8 text-white drop-shadow" />
+          </div>
+          <h1 className="text-4xl font-extrabold text-gray-900 mb-1 tracking-tight">Free Assessment</h1>
+          <p className="text-base text-gray-500">Find your perfect starting point in minutes</p>
         </div>
-        <h1 className="text-4xl font-extrabold text-gray-900 mb-1 tracking-tight">Free Assessment</h1>
-        <p className="text-base text-gray-500">Find your perfect starting point in minutes</p>
+        {step === 1 && (
+          <>
+            <AssessmentForm
+              exams={exams}
+              levels={levels}
+              form={form}
+              onChange={handleChange}
+              onNext={handleNext}
+            />
+            <div className="mt-4 text-center text-xs text-gray-400">Step 1/2</div>
+          </>
+        )}
+        {step === 2 && (
+          <>
+            <AssessmentQuestion
+              answer={form.answer}
+              onChange={handleChange}
+              onSubmit={handleSubmit}
+            />
+            <div className="mt-4 text-center text-xs text-gray-400">Step 2/2</div>
+          </>
+        )}
       </div>
-      <div className="flex justify-center gap-6 mb-8">
-        <Link to="/" className="text-blue-600 hover:underline font-semibold">Home</Link>
-        <Link to="/assessment" className="text-blue-600 hover:underline font-semibold">Assessment</Link>
-      </div>
-      {step === 1 && (
-        <>
-          <AssessmentForm
-            exams={exams}
-            levels={levels}
-            form={form}
-            onChange={handleChange}
-            onNext={handleNext}
-          />
-          <div className="mt-4 text-center text-xs text-gray-400">Step 1/2</div>
-        </>
-      )}
-      {step === 2 && (
-        <>
-          <AssessmentQuestion
-            answer={form.answer}
-            onChange={handleChange}
-            onSubmit={handleSubmit}
-          />
-          <div className="mt-4 text-center text-xs text-gray-400">Step 2/2</div>
-        </>
-      )}
     </div>
   );
 }
